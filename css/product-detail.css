@@ -1,0 +1,140 @@
+/* Product Detail Styles */
+.product-gallery .main-image {
+    position: relative;
+    cursor: zoom-in;
+}
+
+.product-gallery .main-image img {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.gallery-thumbs {
+    margin-top: 10px;
+}
+
+.gallery-thumbs img {
+    border: 2px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.3s;
+}
+
+.gallery-thumbs img:hover {
+    opacity: 1;
+}
+
+.product-title {
+    font-family: 'Gotham-Ultra';
+    color: #2c2e53;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.stars i {
+    color: #ffa500;
+}
+
+.rating-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.price {
+    font-size: 2rem;
+    color: #bd945f;
+    font-weight: bold;
+}
+
+.old-price {
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+.color-options .color-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.color-btn.active {
+    border: 2px solid #bd945f;
+}
+
+.quantity-input {
+    display: flex;
+    align-items: center;
+    max-width: 120px;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background: #f8f9fa;
+    cursor: pointer;
+}
+
+.qty-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-left: none;
+    border-right: none;
+}
+
+.btn-buy {
+    background-color: #bd945f;
+    border-color: #bd945f;
+    font-weight: bold;
+    padding: 10px 20px;
+}
+
+.btn-cart {
+    border-color: #bd945f;
+    color: #bd945f;
+}
+
+.product-tags .badge {
+    margin-right: 5px;
+}
+
+#related-products .product-box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#related-products .product-box img {
+    height: 150px;
+    object-fit: cover;
+}
+
+#related-products .product-box h5 {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+}
+
+#related-products .product-box p {
+    color: #bd945f;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .product-title {
+        font-size: 1.5rem;
+    }
+    .price {
+        font-size: 1.5rem;
+    }
+    .gallery-thumbs {
+        display: none; /* Ẩn thumbs trên mobile để tiết kiệm không gian */
+    }
+}
