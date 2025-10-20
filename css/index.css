@@ -116,6 +116,7 @@
 
 #list-product {
     position: relative;
+    display: flex;
 }
 
 #list-product .slick-arrow {
