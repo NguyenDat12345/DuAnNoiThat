@@ -22,58 +22,81 @@
     </head>
 
     <body>
-        <!-- Begin Header  -->
+        <!-- Begin Header -->
         <header>
             <div>
                 <div class="container">
                     <nav class="navbar navbar-expand-lg">
                         <div class="container-fluid">
+                            <!-- Logo -->
                             <div id="header-logo">
-                                <img class="w-100" class="w-100"
-                                    src="imgs/logo.png"
-                                    alt="logo">
+                                <a href="index.html">
+                                    <img class="w-100" src="imgs/logo.png" alt="logo">
+                                </a>
                             </div>
+
                             <button class="navbar-toggler" type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#header-nav"
+                                data-bs-toggle="collapse" data-bs-target="#header-nav"
                                 aria-controls="header-nav" aria-expanded="false"
                                 aria-label="Toggle navigation">
                                 <span class="navbar-toggler-icon"></span>
                             </button>
-                            <div
-                                class="collapse navbar-collapse justify-content-lg-end"
-                                id="header-nav">
-                                <ul class="navbar-nav">
+
+                            <!-- Nav + Cart -->
+                            <div class="collapse navbar-collapse justify-content-lg-end" id="header-nav">
+                                <ul class="navbar-nav align-items-center">
                                     <li class="nav-item p-4">
-                                        <a
-                                            class="p-0 text-center nav-link text-black text-uppercase active"
-                                            aria-current="page"
+                                        <a class="p-0 text-center nav-link text-black text-uppercase active"
                                             href="index.html">Trang chủ</a>
                                     </li>
                                     <li class="nav-item p-4">
-                                        <a
-                                            class="p-0 text-center nav-link text-black text-uppercase"
+                                        <a class="p-0 text-center nav-link text-black text-uppercase"
                                             href="#">Giới thiệu</a>
                                     </li>
                                     <li class="nav-item p-4">
-                                        <a
-                                            class="p-0 text-center nav-link text-black text-uppercase"
+                                        <a class="p-0 text-center nav-link text-black text-uppercase"
                                             href="#">Sản phẩm</a>
                                     </li>
                                     <li class="nav-item p-4">
-                                        <a
-                                            class="p-0 text-center nav-link text-black text-uppercase"
+                                        <a class="p-0 text-center nav-link text-black text-uppercase"
                                             href="#">Tin tức</a>
                                     </li>
                                     <li class="nav-item p-4">
-                                        <a
-                                            class="p-0 text-center nav-link text-black text-uppercase"
+                                        <a class="p-0 text-center nav-link text-black text-uppercase"
                                             href="#">Đối tác</a>
                                     </li>
                                     <li class="nav-item p-4">
-                                        <a
-                                            class="p-0 text-center nav-link text-black text-uppercase"
+                                        <a class="p-0 text-center nav-link text-black text-uppercase"
                                             href="#">Liên hệ</a>
+                                    </li>
+
+                                    <!-- GIỎ HÀNG -->
+                                    <li class="nav-item ms-lg-3">
+                                        <a href="cart.html" class="cart-link position-relative d-flex align-items-center">
+                                            <i class="fas fa-shopping-cart fa-lg text-black"></i>
+                                            <span class="cart-count badge bg-primary rounded-pill">0</span>
+                                        </a>
+
+                                        <!-- Hover Dropdown -->
+                                        <div class="cart-hover-dropdown">
+                                            <div class="cart-header">
+                                                <strong>Giỏ hàng</strong>
+                                                <span class="cart-total-items">0 sản phẩm</span>
+                                            </div>
+                                            <div class="cart-items-list">
+                                                <!-- JS sẽ chèn vào đây -->
+                                            </div>
+                                            <div class="cart-empty text-center py-3 text-muted">
+                                                Chưa có sản phẩm
+                                            </div>
+                                            <div class="cart-footer">
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <strong>Tổng:</strong>
+                                                    <strong class="cart-total-price text-primary">0 VNĐ</strong>
+                                                </div>
+                                                <a href="cart.html" class="btn btn-primary w-100">Xem giỏ hàng</a>
+                                            </div>
+                                        </div>
                                     </li>
                                 </ul>
                             </div>
@@ -82,7 +105,7 @@
                 </div>
             </div>
         </header>
-        <!-- End Header  -->
+        <!-- End Header -->
         <!-- Begin Banner -->
         <section id="banner">
             <!-- <img src="imgs/banner.jpg" alt="banner"> -->
@@ -108,11 +131,11 @@
                         <div class="box-category">
                             <div class="category-img">
                                 <img class="w-100"
-                                    src="imgs/danhmuc/dm_phongkhach.jpg"
-                                    alt="dm_phongkhach">
+                                    src="imgs/danhmuc/dm_phongngu.jpg"
+                                    alt="dm_phongngu">
                             </div>
                             <h3 class="text-center">
-                                <a href="productList.html">Phòng khách</a>
+                                <a href="productList.html">Phòng ngủ</a>
                             </h3>
                         </div>
                     </div>
@@ -120,11 +143,11 @@
                         <div class="box-category">
                             <div class="category-img">
                                 <img class="w-100"
-                                    src="imgs/danhmuc/dm_phongngu.jpg"
-                                    alt="dm_phongngu">
+                                    src="imgs/danhmuc/dm_phongkhach.jpg"
+                                    alt="dm_phongkhach">
                             </div>
                             <h3 class="text-center">
-                                <a href="productList.html">Phòng ngủ</a>
+                                <a href="productList.html">Phòng khách</a>
                             </h3>
                         </div>
                     </div>
@@ -216,7 +239,7 @@
                                 alt="sp-01">
                         </div>
                         <div class="product-content text-center">
-                            <h3 class="mb-0"><a href="#">Giường châu âu</a></h3>
+                            <h3 class="mb-0"><a href="product-detail.html">Giường châu âu</a></h3>
                             <p class="product-start mb-0">
                                 <span><i
                                         class="cl-1 fa-solid fa-star"></i></span>
