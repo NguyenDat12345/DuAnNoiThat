@@ -1,5 +1,3 @@
-
-
 /* Begin Banner */
 #banner {
     margin-top: 4rem;
@@ -88,6 +86,9 @@
     padding: 1.5rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     transition: transform 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .product-box:hover {
@@ -97,10 +98,20 @@
 .product-img {
     max-width: 17rem;
     margin-bottom: 1rem;
+    flex-shrink: 0;
 }
 
 .product-img img {
     border-radius: 4px;
+    width: 100%;
+    height: auto;
+}
+
+.product-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .product-box h3 > a {
@@ -133,12 +144,49 @@
     font-weight: bold;
 }
 
+/* ==================== DANH SÁCH SẢN PHẨM - FLEX + SLICK CHUYỂN ĐỔI ==================== */
 #list-product {
     margin: 0 -15px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    transition: all 0.3s ease;
 }
 
-#list-product .slick-slide {
+#list-product .product-item {
+    padding: 0 15px;
+    flex: 0 0 25%;
+    max-width: 25%;
+    opacity: 1;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 380px;
+}
+
+#list-product .product-item.hidden {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: 0 0 0% !important;
+    max-width: 0% !important;
+    pointer-events: none;
+}
+
+/* ==================== SLICK CAROUSEL - CHỈ KHI "TẤT CẢ" ==================== */
+#list-product.slick-initialized {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    margin: 0 -15px !important;
+}
+
+#list-product.slick-initialized .product-item {
+    flex: none !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    height: auto !important;
+    min-height: auto !important;
     padding: 0 15px;
 }
 
@@ -156,6 +204,12 @@
     font-size: 18px;
     z-index: 10;
     cursor: pointer;
+    display: none !important;
+}
+
+#list-product.slick-initialized .slick-prev,
+#list-product.slick-initialized .slick-next {
+    display: block !important;
 }
 
 #list-product .slick-prev {
@@ -171,19 +225,55 @@
     background-color: #a67d4d;
 }
 
+/* ==================== KHI LỌC → ÉP DÙNG FLEX, BỎ SLICK ==================== */
+#list-product:not(.slick-initialized) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    margin: 0 -15px !important;
+}
+
+#list-product:not(.slick-initialized) .product-item {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+    padding: 0 15px !important;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1200px) {
+    #list-product .product-item,
+    #list-product:not(.slick-initialized) .product-item {
+        flex: 0 0 33.333% !important;
+        max-width: 33.333% !important;
+    }
+}
+
+@media (max-width: 992px) {
+    #list-product .product-item,
+    #list-product:not(.slick-initialized) .product-item {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+}
+
 @media (max-width: 768px) {
     .product-img {
         max-width: 12rem;
     }
-    #list-product .slick-prev {
+    #list-product.slick-initialized .slick-prev {
         left: -15px;
     }
-    #list-product .slick-next {
+    #list-product.slick-initialized .slick-next {
         right: -15px;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 576px) {
+    #list-product .product-item,
+    #list-product:not(.slick-initialized) .product-item {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
     #list-product .slick-prev,
     #list-product .slick-next {
         width: 35px;
@@ -191,4 +281,78 @@
         font-size: 14px;
     }
 }
-/* End Product Category */
+
+/* ==================== PHÂN LOẠI THEO GIÁ ==================== */
+.price-filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    font-family: 'Gotham-Medium', sans-serif;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    padding: 10px 20px;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Gotham-Medium';
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #bd945f;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: #bd945f;
+    font-weight: 600;
+}
+
+.filter-btn:hover::after,
+.filter-btn.active::after {
+    width: 100%;
+}
+
+/* ==================== NÚT XEM THÊM ==================== */
+#product-category .btn-primary {
+    background-color: #bd945f;
+    border: none;
+    padding: 12px 40px;
+    font-family: 'Gotham-Ultra';
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    transition: background 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+#product-category .btn-primary:hover {
+    background-color: #a67d4d;
+}
+
+/* Responsive cho tab */
+@media (max-width: 576px) {
+    .price-filter-tabs {
+        gap: 15px;
+    }
+    .filter-btn {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}

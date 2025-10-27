@@ -11,7 +11,6 @@ a {
 
 ul {
     list-style: none;
-
 }
 
 .cl-1{
@@ -28,11 +27,6 @@ ul {
      background-color: #2c2e53;
 }
 
-
-/* .container{
-    max-width: 1280px;
-    padding: 0;
-} */
 header>div{
     padding: 1rem 0 1.75rem;
     position: fixed;    
@@ -43,24 +37,67 @@ header>div{
     z-index: 99;
 }
 
+/* ====================== MENU HEADER - HOVER GẠCH CHÂN ====================== */
 header li>a {
     position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    color: #000;
+    text-transform: uppercase;
+    font-family: 'Gotham-Medium';
+    transition: color 0.3s ease;
 }
 
 header li>a::before {
     content: '';
-    width: 65%;
-    height: 5px;
     position: absolute;
-    top: 100%;
-    left: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 4px;
     background-color: #bd945f;
-    display: none;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.35s ease;
+    z-index: 1;
 }
 
-header li>a.active::before,
-header li:hover>a::before {
-    display: block;
+header li>a:hover::before,
+header li>a.active::before {
+    width: 70%;
+}
+
+header li>a:hover,
+header li>a.active {
+    color: #bd945f;
+}
+
+/* Responsive: mobile & tablet */
+@media (max-width: 991.98px) {
+    header li>a {
+        padding-bottom: 8px;
+    }
+    header li>a::before {
+        height: 3px;
+    }
+    header li>a:hover::before,
+    header li>a.active::before {
+        width: 50px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    header li>a {
+        font-size: 14px;
+        padding: 0.5rem 0;
+    }
+    header li>a::before {
+        height: 2px;
+    }
+    header li>a:hover::before,
+    header li>a.active::before {
+        width: 40px;
+    }
 }
 
 /* Biểu tượng giỏ hàng */
@@ -123,7 +160,6 @@ header li:hover>a::before {
     visibility: visible;
     transform: translateY(0);
 }
-
 
 /*==============================   NỘI DUNG GIỎ HÀNG   =============================*/
 /* Header giỏ hàng */
@@ -351,9 +387,7 @@ footer h4::after {
     top: 100%;
     left: 0;
     background-color: #fff;
-
 }
-
 
 footer address>p,
 footer nav li>a {
@@ -361,24 +395,17 @@ footer nav li>a {
     font-size: 1.125rem;
 }
 
-
 @media (min-width: 0px) and (max-width: 991.98px) {
-    header li>a::before {
-        width: 4rem;
-        left: 50%;
-        transform: translate(-50%);
+    #header-logo {
+        max-width: 4rem;
     }
-
-
 }
-
 
 @media (min-width: 0px) and (max-width: 767.98px) {
     * {
         font-size: 12px;
     }
-    #header-logo{
+    #header-logo {
         max-width: 4rem;
     }
-
 }

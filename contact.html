@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên hệ | Nội thất Hoàng Hoan</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/fonts.css" />
+
+  <style>
+    /* ==== BANNER ==== */
+    #contact-banner {
+      background: url('imgs/contact-banner.jpg') center/cover no-repeat;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #contact-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    #contact-banner .banner-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+    }
+
+    #contact-banner .banner-logo {
+      width: 90px;
+      filter: brightness(0) invert(1);
+      margin-bottom: 15px;
+    }
+
+    #contact-banner h1 {
+      text-transform: uppercase;
+      font-family: 'Gotham-Ultra', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+
+    /* ==== FORM LIÊN HỆ ==== */
+    #contact-section {
+      background-color: #f9f9f9;
+      padding: 6rem 0;
+    }
+
+    #contact-section .form-control {
+      border: 2px solid #bd945f;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 1rem;
+    }
+
+    #contact-section .form-control:focus {
+      border-color: #a67c52;
+      outline: none;
+      box-shadow: 0 0 0 0.15rem rgba(189,148,95,0.2);
+    }
+
+    #contact-section button {
+      background-color: #bd945f;
+      border: none;
+      color: #fff;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.7rem 2rem;
+      border-radius: 0;
+      transition: all 0.3s ease;
+    }
+
+    #contact-section button:hover {
+      background-color: #a67c52;
+      transform: translateY(-2px);
+    }
+
+    #contact-section h3 {
+      font-family: 'Gotham-Ultra';
+      color: #bd945f;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ==== THÔNG TIN LIÊN HỆ ==== */
+    .contact-info p {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: #2c2e53;
+    }
+
+    .contact-info i {
+      color: #bd945f;
+      margin-right: 10px;
+    }
+
+    @media (max-width: 991.98px) {
+      #contact-banner {
+        height: 280px;
+      }
+
+      #contact-banner .banner-logo {
+        width: 70px;
+      }
+
+      #contact-banner h1 {
+        font-size: 1.8rem;
+      }
+
+      #contact-section {
+        padding: 4rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div>
+      <div class="container">
+        <nav class="navbar navbar-expand-lg">
+          <div class="container-fluid">
+            <!-- Logo -->
+            <div id="header-logo">
+              <a href="index.html">
+                <img class="w-100" src="imgs/logo.png" alt="logo">
+              </a>
+            </div>
+
+            <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#header-nav"
+              aria-controls="header-nav" aria-expanded="false"
+              aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Nav -->
+            <div class="collapse navbar-collapse justify-content-lg-end" id="header-nav">
+              <ul class="navbar-nav align-items-center">
+                <li class="nav-item p-4">
+                  <a class="nav-link text-black text-uppercase" href="index.html">Trang chủ</a>
+                </li>
+                <li class="nav-item p-4">
+                  <a class="nav-link text-black text-uppercase" href="#">Giới thiệu</a>
+                </li>
+                <li class="nav-item p-4">
+                  <a class="nav-link text-black text-uppercase" href="#">Sản phẩm</a>
+                </li>
+                <li class="nav-item p-4">
+                  <a class="nav-link text-black text-uppercase" href="news.html">Tin tức</a>
+                </li>
+                <li class="nav-item p-4">
+                  <a class="nav-link active text-black text-uppercase" href="contact.html">Liên hệ</a>
+                </li>
+
+                <!-- Giỏ hàng -->
+                <li class="nav-item ms-lg-3">
+                  <a href="cart.html" class="cart-link position-relative d-flex align-items-center">
+                    <i class="fas fa-shopping-cart fa-lg text-black"></i>
+                    <span class="cart-count badge bg-primary rounded-pill">0</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section id="contact-banner">
+    <div class="banner-content">
+      <img src="imgs/logo.png" alt="Hoàng Hoan" class="banner-logo">
+      <h1>Liên hệ</h1>
+    </div>
+  </section>
+
+  <!-- Form Liên Hệ -->
+  <section id="contact-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <img src="imgs/contact-room.jpg" alt="Nội thất" class="w-100 rounded shadow-sm">
+        </div>
+
+        <div class="col-lg-6">
+          <h3>Liên hệ với chúng tôi</h3>
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Họ tên" required>
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="Email" required>
+            </div>
+            <div class="mb-3">
+              <input type="tel" class="form-control" placeholder="Số điện thoại" required>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" rows="4" placeholder="Nội dung" required></textarea>
+            </div>
+            <button type="submit">Gửi</button>
+          </form>
+
+          <div class="contact-info mt-4">
+            <p><i class="fa-solid fa-phone"></i> 0999.999.999</p>
+            <p><i class="fa-solid fa-envelope"></i> cskh@hoanghoan.com.vn</p>
+            <p><i class="fa-solid fa-location-dot"></i> Số 1 Nguyễn Trãi, Thanh Xuân, Hà Nội</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-sm-6">
+          <h4>Thông tin chung</h4>
+          <p class="fs-4 text-uppercase">Công ty hoàng hoan</p>
+          <address>
+            <p><i class="fa-solid fa-phone"></i> 0999.999.999</p>
+            <p><i class="fa-solid fa-envelope"></i> cskh@hoanghoan.com.vn</p>
+            <p><i class="fa-solid fa-location-dot"></i> Số 1 Nguyễn Trãi, Thanh Xuân, Hà Nội</p>
+          </address>
+        </div>
+        <div class="col-lg-4 col-sm-6 d-flex justify-content-lg-center">
+          <div>
+            <h4>Về chúng tôi</h4>
+            <ul class="p-0">
+              <li><a class="text-white" href="#">Giới thiệu</a></li>
+              <li><a class="text-white" href="#">Sản phẩm</a></li>
+              <li><a class="text-white" href="#">Tin tức</a></li>
+              <li><a class="text-white" href="#">Đối tác</a></li>
+              <li><a class="text-white" href="#">Liên hệ</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h4>Kết nối với chúng tôi</h4>
+          <div class="d-flex gap-3">
+            <img src="imgs/logo-fb.png" alt="Facebook" width="40">
+            <img src="imgs/logo-zl.png" alt="Zalo" width="40">
+            <img src="imgs/logo-mail.png" alt="Mail" width="40">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
