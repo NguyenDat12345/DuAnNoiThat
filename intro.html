@@ -11,11 +11,11 @@
     <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/index.css"> <!-- Có thể tái sử dụng CSS từ index, hoặc thêm CSS mới dưới đây -->
+    <link rel="stylesheet" href="css/index.css">
     <style>
-        /* CSS bổ sung cho trang Giới thiệu - Responsive */
+        /* CSS bổ sung cho trang Giới thiệu */
         #about-banner {
-            background-image: url('imgs/banner-about.jpg'); /* Giả định hình ảnh banner riêng, thay bằng hình thực tế */
+            background-image: url('imgs/banner-about.jpg');
             background-size: cover;
             background-position: center;
             height: 400px;
@@ -77,24 +77,59 @@
             text-align: justify;
         }
 
-        #team .team-member {
-            text-align: center;
-            margin-bottom: 2rem;
+        /* Phần Cam kết */
+        #commitments {
+            padding: 4rem 0;
+            background-color: #fff;
         }
 
-        #team .team-member img {
-            width: 100%;
-            max-width: 250px;
-            border-radius: 50%;
+        #commitments h2 {
+            font-family: 'Gotham-Ultra';
+            color: #2c2e53;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+
+        #commitments h2::after {
+            content: '';
+            position: absolute;
+            width: 10rem;
+            height: 9px;
+            background-color: #bd945f;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .commitment-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .commitment-item i {
+            font-size: 3rem;
+            color: #bd945f;
             margin-bottom: 1rem;
         }
 
-        #team .team-member h4 {
+        .commitment-item h4 {
             font-family: 'Gotham-Medium';
-            color: #bd945f;
+            color: #2c2e53;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
         }
 
-        /* Responsive cho Tablet (768px - 991px) */
+        .commitment-item p {
+            font-family: 'Gotham-Thin';
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Tablet */
         @media (min-width: 768px) and (max-width: 991.98px) {
             #about-banner {
                 height: 300px;
@@ -104,21 +139,23 @@
                 font-size: 2.5rem;
             }
 
-            #about-content h2 {
+            #about-content h2,
+            #commitments h2 {
                 font-size: 1.75rem;
             }
 
-            #about-content h2::after {
+            #about-content h2::after,
+            #commitments h2::after {
                 width: 8rem;
                 height: 6px;
             }
 
-            #team .team-member img {
-                max-width: 200px;
+            .commitment-item i {
+                font-size: 2.5rem;
             }
         }
 
-        /* Responsive cho Mobile (< 768px) */
+        /* Responsive Mobile */
         @media (max-width: 767.98px) {
             #about-banner {
                 height: 250px;
@@ -128,115 +165,126 @@
                 font-size: 2rem;
             }
 
-            #about-content {
-                padding: 2rem 0;
+            #about-content,
+            #commitments {
+                padding: 2.5rem 0;
             }
 
-            #about-content h2 {
+            #about-content h2,
+            #commitments h2 {
                 font-size: 1.5rem;
             }
 
-            #about-content h2::after {
+            #about-content h2::after,
+            #commitments h2::after {
                 width: 6rem;
-                height: 4px;
+                height: 5px;
             }
 
             #about-content p {
                 font-size: 0.9rem;
             }
 
-            #team .team-member img {
-                max-width: 150px;
+            .commitment-item {
+                margin-bottom: 1.5rem;
+            }
+
+            .commitment-item i {
+                font-size: 2.2rem;
+            }
+
+            .commitment-item h4 {
+                font-size: 1.1rem;
+            }
+
+            .commitment-item p {
+                font-size: 0.85rem;
             }
         }
     </style>
 </head>
 
 <body>
-        <!-- Begin Header -->
-        <header>
-            <div>
-                <div class="container">
-                    <nav class="navbar navbar-expand-lg">
-                        <div class="container-fluid">
-                            <!-- Logo -->
-                            <div id="header-logo">
-                                <a href="index.html">
-                                    <img class="w-100" src="imgs/logo.png" alt="logo">
-                                </a>
-                            </div>
-
-                            <button class="navbar-toggler" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#header-nav"
-                                aria-controls="header-nav" aria-expanded="false"
-                                aria-label="Toggle navigation">
-                                <span class="navbar-toggler-icon"></span>
-                            </button>
-
-                            <!-- Nav + Cart -->
-                            <div class="collapse navbar-collapse justify-content-lg-end" id="header-nav">
-                                <ul class="navbar-nav align-items-center">
-                                    <li class="nav-item p-4">
-                                        <a class="p-0 text-center nav-link text-black text-uppercase"
-                                            href="index.html">Trang chủ</a>
-                                    </li>
-                                    <li class="nav-item p-4">
-                                        <a class="p-0 text-center nav-link text-black text-uppercase"
-                                            href="intro.html">Giới thiệu</a>
-                                    </li>
-                                    <li class="nav-item p-4">
-                                        <a class="p-0 text-center nav-link text-black text-uppercase"
-                                            href="partner.html">Đối Tác</a>
-                                    </li>
-                                    <li class="nav-item p-4">
-                                        <a class="p-0 text-center nav-link text-black text-uppercase"
-                                            href="#">Sản phẩm</a>
-                                    </li>
-                                    <li class="nav-item p-4">
-                                        <a class="p-0 text-center nav-link text-black text-uppercase"
-                                            href="news.html">Tin tức</a>
-                                    </li>
-                                    <li class="nav-item p-4">
-                                        <a class="p-0 text-center nav-link text-black text-uppercase"
-                                            href="contact.html">Liên hệ</a>
-                                    </li>
-
-                                    <!-- GIỎ HÀNG -->
-                                    <li class="nav-item ms-lg-3">
-                                        <a href="cart.html" class="cart-link position-relative d-flex align-items-center">
-                                            <i class="fas fa-shopping-cart fa-lg text-black"></i>
-                                            <span class="cart-count badge bg-primary rounded-pill">0</span>
-                                        </a>
-
-                                        <!-- Hover Dropdown -->
-                                        <div class="cart-hover-dropdown">
-                                            <div class="cart-header">
-                                                <strong>Giỏ hàng</strong>
-                                                <span class="cart-total-items">0 sản phẩm</span>
-                                            </div>
-                                            <div class="cart-items-list">
-                                                <!-- JS sẽ chèn vào đây -->
-                                            </div>
-                                            <div class="cart-empty text-center py-3 text-muted">
-                                                Chưa có sản phẩm
-                                            </div>
-                                            <div class="cart-footer">
-                                                <div class="d-flex justify-content-between mb-2">
-                                                    <strong>Tổng:</strong>
-                                                    <strong class="cart-total-price text-primary">0 VNĐ</strong>
-                                                </div>
-                                                <a href="cart.html" class="btn btn-primary w-100">Xem giỏ hàng</a>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
+    <!-- Begin Header -->
+    <header>
+        <div>
+            <div class="container">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid">
+                        <!-- Logo -->
+                        <div id="header-logo">
+                            <a href="index.html">
+                                <img class="w-100" src="imgs/logo.png" alt="logo">
+                            </a>
                         </div>
-                    </nav>
-                </div>
+
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#header-nav" aria-controls="header-nav" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <!-- Nav + Cart -->
+                        <div class="collapse navbar-collapse justify-content-lg-end" id="header-nav">
+                            <ul class="navbar-nav align-items-center">
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase"
+                                        href="index.html">Trang chủ</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase active"
+                                        href="intro.html">Giới thiệu</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase"
+                                        href="#">Sản phẩm</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase"
+                                        href="news.html">Tin tức</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase"
+                                        href="contact.html">Liên hệ</a>
+                                </li>
+
+                                <!-- GIỎ HÀNG -->
+                                <li class="nav-item ms-lg-3">
+                                    <a href="cart.html"
+                                        class="cart-link position-relative d-flex align-items-center">
+                                        <i class="fas fa-shopping-cart fa-lg text-black"></i>
+                                        <span class="cart-count badge bg-primary rounded-pill">0</span>
+                                    </a>
+
+                                    <!-- Hover Dropdown -->
+                                    <div class="cart-hover-dropdown">
+                                        <div class="cart-header">
+                                            <strong>Giỏ hàng</strong>
+                                            <span class="cart-total-items">0 sản phẩm</span>
+                                        </div>
+                                        <div class="cart-items-list">
+                                            <!-- JS sẽ chèn vào đây -->
+                                        </div>
+                                        <div class="cart-empty text-center py-3 text-muted">
+                                            Chưa có sản phẩm
+                                        </div>
+                                        <div class="cart-footer">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <strong>Tổng:</strong>
+                                                <strong class="cart-total-price text-primary">0 VNĐ</strong>
+                                            </div>
+                                            <a href="cart.html" class="btn btn-primary w-100">Xem giỏ hàng</a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
             </div>
-        </header>
-        <!-- End Header -->
+        </div>
+    </header>
+    <!-- End Header -->
 
     <!-- Begin Banner -->
     <section id="about-banner">
@@ -244,35 +292,66 @@
     </section>
     <!-- End Banner -->
 
-    <!-- Begin Body -->
+    <!-- Begin Nội dung Giới thiệu -->
     <section id="about-content">
         <div class="container">
-            <div class="row">
+            <div class="row align-items-center">
                 <div class="col-lg-6">
                     <h2>Lịch sử hình thành</h2>
                     <p>Hoàng Hoan được thành lập năm 2000, là một trong những công ty hàng đầu tại Việt Nam chuyên về thiết kế và sản xuất đồ nội thất cao cấp. Với hơn 20 năm kinh nghiệm, chúng tôi đã mang đến hàng ngàn sản phẩm chất lượng cho khách hàng trên toàn quốc.</p>
                     <p>Chúng tôi bắt đầu từ một xưởng nhỏ tại Hà Nội và nay đã mở rộng với nhiều showroom lớn, cam kết mang đến không gian sống đẳng cấp cho mọi gia đình.</p>
                 </div>
                 <div class="col-lg-6">
-                    <img src="imgs/about-history.jpg" alt="Lịch sử Hoàng Hoan" class="w-100" /> <!-- Giả định hình ảnh -->
+                    <img src="imgs/GIOITHIEUimg1.jpg" alt="Lịch sử Hoàng Hoan" class="w-100 rounded shadow" />
                 </div>
             </div>
 
-            <div class="row mt-5">
-                <div class="col-lg-6 order-lg-2">
+            <div class="row mt-5 align-items-center flex-lg-row-reverse">
+                <div class="col-lg-6">
                     <h2>Sứ mệnh và tầm nhìn</h2>
                     <p>Sứ mệnh của chúng tôi là kết hợp hài hòa giữa ý tưởng và mong muốn của khách hàng, đem lại những phút giây thư giãn tuyệt vời bên gia đình và những người thân yêu.</p>
                     <p>Tầm nhìn: Trở thành thương hiệu nội thất số 1 Việt Nam, mở rộng ra khu vực Đông Nam Á với sản phẩm chất lượng cao và dịch vụ tận tâm.</p>
                 </div>
-                <div class="col-lg-6 order-lg-1">
-                    <img src="imgs/about-vision.jpg" alt="Sứ mệnh Hoàng Hoan" class="w-100" /> <!-- Giả định hình ảnh -->
+                <div class="col-lg-6">
+                    <img src="imgs/GIOITHIEUimg2.jpg" alt="Sứ mệnh Hoàng Hoan" class="w-100 rounded shadow" />
                 </div>
             </div>
         </div>
     </section>
-    <!-- End Body -->
+    <!-- End Nội dung Giới thiệu -->
 
-    <!-- Begin Footer-->
+    <!-- Begin Cam kết của chúng tôi -->
+    <section id="commitments">
+        <div class="container">
+            <h2>Cam kết của chúng tôi</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 col-sm-6">
+                    <div class="commitment-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Chất lượng đảm bảo</h4>
+                        <p>Tất cả sản phẩm đều được kiểm định nghiêm ngặt, sử dụng nguyên liệu cao cấp, bền bỉ theo thời gian.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="commitment-item">
+                        <i class="fas fa-truck"></i>
+                        <h4>Giao hàng tận nơi</h4>
+                        <p>Miễn phí vận chuyển nội thành Hà Nội và hỗ trợ lắp đặt chuyên nghiệp tại nhà khách hàng.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="commitment-item">
+                        <i class="fas fa-headset"></i>
+                        <h4>Hỗ trợ 24/7</h4>
+                        <p>Đội ngũ tư vấn viên luôn sẵn sàng giải đáp mọi thắc mắc, hỗ trợ trước và sau khi mua hàng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Cam kết -->
+
+    <!-- Begin Footer -->
     <footer class="text-white">
         <div class="container">
             <div class="row">

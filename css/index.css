@@ -70,6 +70,7 @@
 #product {
     background-color: #f3f3f3;
     padding-top: 6.25rem;
+    padding-bottom: 4rem; /* Thêm padding bottom */
 }
 
 #product h2 {
@@ -116,6 +117,10 @@
 #list-product {
     position: relative;
     display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
 }
 
 #list-product .slick-arrow {
@@ -139,6 +144,41 @@
     right: -2rem;
 }
 
+.product-box {
+    flex: 0 0 calc(25% - 1.5rem); /* Chia đều 4 cột có khoảng cách */
+    max-width: calc(25% - 1.5rem);
+    padding: 1rem;
+    background: #fff;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.product-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Điều chỉnh responsive */
+@media (max-width: 991.98px) {
+    .product-box {
+        flex: 0 0 calc(33.333% - 1.5rem);
+        max-width: calc(33.333% - 1.5rem);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .product-box {
+        flex: 0 0 calc(50% - 1rem);
+        max-width: calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .product-box {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
 /* End Product */
 
 /* Begin Infor  */
