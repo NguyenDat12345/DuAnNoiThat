@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đối tác - Hoàng Hoan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        /* BANNER ĐỐI TÁC - NÂNG CẤP */
+        #partner-banner {
+            position: relative;
+            height: 100vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                        url('imgs/partner-banner.jpg') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        #partner-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(189, 148, 95, 0.2) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        #partner-banner .logo {
+            width: 90px;
+            margin-bottom: 1.5rem;
+            filter: brightness(0) invert(1);
+        }
+
+        #partner-banner h1 {
+            font-family: 'Gotham-Ultra';
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+
+        #partner-banner .lead {
+            font-family: 'Gotham-Thin';
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        #partner-banner .btn {
+            font-family: 'Gotham-Medium';
+            font-size: 1.1rem;
+            padding: 0.9rem 2.2rem;
+            border: 2px solid #fff;
+            border-radius: 50px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        #partner-banner .btn:hover {
+            background-color: #bd945f;
+            border-color: #bd945f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(189, 148, 95, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Nội dung Đối tác */
+        #partners-content {
+            padding: 5rem 0;
+            background-color: #f8f8f8;
+        }
+
+        #partners-content h2 {
+            font-family: 'Gotham-Ultra';
+            color: #2c2e53;
+            text-transform: uppercase;
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        #partners-content h2::after {
+            content: '';
+            position: absolute;
+            width: 10rem;
+            height: 9px;
+            background-color: #bd945f;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .partner-item {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .partner-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .partner-logo {
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .partner-item:hover .partner-logo {
+            filter: grayscale(0%);
+        }
+
+        .partner-item h4 {
+            font-family: 'Gotham-Ultra';
+            color: #2c2e53;
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .partner-item p {
+            font-family: 'Gotham-Thin';
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991.98px) {
+            #partner-banner {
+                height: 80vh;
+                background-attachment: scroll;
+            }
+            #partner-banner h1 { font-size: 3rem; }
+            #partner-banner .lead { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 767.98px) {
+            #partner-banner {
+                height: 70vh;
+                min-height: 400px;
+            }
+            #partner-banner h1 { 
+                font-size: 2.3rem; 
+                letter-spacing: 1.5px;
+            }
+            #partner-banner .lead { 
+                font-size: 1rem; 
+                padding: 0 1rem;
+            }
+            #partner-banner .btn {
+                font-size: 0.95rem;
+                padding: 0.7rem 1.8rem;
+            }
+            #partners-content { padding: 3rem 0; }
+            #partners-content h2 { font-size: 1.8rem; }
+            #partners-content h2::after { width: 7rem; height: 6px; }
+            .partner-item { padding: 1.5rem; }
+            .partner-logo { height: 60px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Begin Header -->
+    <header>
+        <div>
+            <div class="container">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid">
+                        <div id="header-logo">
+                            <a href="index.html">
+                                <img class="w-100" src="imgs/logo.png" alt="logo">
+                            </a>
+                        </div>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#header-nav">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse justify-content-lg-end" id="header-nav">
+                            <ul class="navbar-nav align-items-center">
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase" href="index.html">Trang chủ</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase" href="intro.html">Giới thiệu</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase" href="#">Sản phẩm</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase" href="news.html">Tin tức</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase" href="contact.html">Liên hệ</a>
+                                </li>
+                                <li class="nav-item p-4">
+                                    <a class="p-0 text-center nav-link text-black text-uppercase active" href="partner.html">Đối tác</a>
+                                </li>
+                                <li class="nav-item ms-lg-3">
+                                    <a href="cart.html" class="cart-link position-relative d-flex align-items-center">
+                                        <i class="fas fa-shopping-cart fa-lg text-black"></i>
+                                        <span class="cart-count badge bg-primary rounded-pill">0</span>
+                                    </a>
+                                    <div class="cart-hover-dropdown">
+                                        <div class="cart-header">
+                                            <strong>Giỏ hàng</strong>
+                                            <span class="cart-total-items">0 sản phẩm</span>
+                                        </div>
+                                        <div class="cart-items-list"></div>
+                                        <div class="cart-empty text-center py-3 text-muted">Chưa có sản phẩm</div>
+                                        <div class="cart-footer">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <strong>Tổng:</strong>
+                                                <strong class="cart-total-price text-primary">0 VNĐ</strong>
+                                            </div>
+                                            <a href="cart.html" class="btn btn-primary w-100">Xem giỏ hàng</a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <!-- Begin Banner ĐỐI TÁC - NÂNG CẤP -->
+    <section id="partner-banner">
+        <div class="banner-content">
+            <img src="imgs/logo-white.png" alt="Hoàng Hoan Logo" class="logo">
+            <h1>Đối tác Luxury</h1>
+            <p class="lead">Hợp tác cùng những thương hiệu hàng đầu để kiến tạo không gian sống đẳng cấp</p>
+            <a href="#partners-content" class="btn btn-outline-light btn-lg mt-3">
+                Xem đối tác
+            </a>
+        </div>
+    </section>
+    <!-- End Banner -->
+
+    <!-- Begin Danh sách Đối tác -->
+    <section id="partners-content">
+        <div class="container">
+            <h2>Đối tác chiến lược</h2>
+            <div class="row g-4">
+
+                <!-- VINPEARL -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="partner-item">
+                        <img src="imgs/partners/vinpearl.png" alt="Vinpearl" class="partner-logo">
+                        <h4>Vinpearl</h4>
+                        <p>Vinpearl là thương hiệu dịch vụ nghỉ dưỡng – giải trí hàng đầu Việt Nam. Vinpearl đã xây dựng thành công chuỗi khách sạn và khu nghỉ dưỡng cao cấp 5 sao, cùng với các công viên giải trí hiện đại và sân golf tiêu chuẩn quốc tế trên toàn quốc.</p>
+                    </div>
+                </div>
+
+                <!-- MƯỜNG THANH -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="partner-item">
+                        <img src="imgs/partners/muongthanh.png" alt="Mường Thanh" class="partner-logo">
+                        <h4>Mường Thanh Luxury</h4>
+                        <p>Tập đoàn khách sạn Mường Thanh – chuỗi khách sạn lớn nhất Đông Dương với hơn 60 khách sạn từ 3 đến 5 sao trên toàn quốc. Mường Thanh luôn mang đến trải nghiệm lưu trú đẳng cấp, gần gũi và ấm cúng.</p>
+                    </div>
+                </div>
+
+                <!-- SHERATON -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="partner-item">
+                        <img src="imgs/partners/sheraton.png" alt="Sheraton" class="partner-logo">
+                        <h4>Sheraton Hanoi Hotel</h4>
+                        <p>Sheraton Hanoi Hotel là khách sạn 5 sao quốc tế nằm bên hồ Tây thơ mộng. Với vị trí đắc địa, thiết kế sang trọng và dịch vụ chuyên nghiệp, Sheraton mang đến trải nghiệm nghỉ dưỡng đỉnh cao.</p>
+                    </div>
+                </div>
+
+                <!-- THE COFFEE HOUSE -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="partner-item">
+                        <img src="imgs/partners/coffeehouse.png" alt="The Coffee House" class="partner-logo">
+                        <h4>The Coffee House</h4>
+                        <p>The Coffee House – chuỗi cà phê Việt Nam hiện đại với không gian đẹp mắt, đồ uống chất lượng và dịch vụ chuyên nghiệp. Chúng tôi tự hào đồng hành cùng Hoàng Hoan trong việc kiến tạo không gian sống tinh tế.</p>
+                    </div>
+                </div>
+
+                <!-- MARVELLA -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="partner-item">
+                        <img src="imgs/partners/marvella.png" alt="Marvella Hotel" class="partner-logo">
+                        <h4>Marvella Hotel Nha Trang</h4>
+                        <p>Marvella Hotel Nha Trang là khách sạn 5 sao sang trọng nằm bên bãi biển đẹp nhất Nha Trang. Với thiết kế hiện đại và dịch vụ hoàn hảo, Marvella là điểm đến lý tưởng cho kỳ nghỉ thượng lưu.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- End Danh sách Đối tác -->
+
+    <!-- Begin Footer -->
+    <footer class="text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-sm-6">
+                    <h4>Thông tin chung</h4>
+                    <p class="fs-4 text-uppercase">Công ty hoàng hoan</p>
+                    <address>
+                        <p><span><i class="fa-solid fa-phone"></i></span>0999.999.999</p>
+                        <p><span><i class="fa-solid fa-envelope"></i></span>cskh@hoanghoan.com.vn</p>
+                        <p><span><i class="fa-solid fa-location-dot"></i></span>Số 1 Nguyễn Trãi, Thanh Xuân, Hà Nội</p>
+                    </address>
+                </div>
+                <div class="col-lg-4 col-sm-6 d-flex justify-content-lg-center justify-content-sm-end justify-content-start">
+                    <div>
+                        <h4>Về chúng tôi</h4>
+                        <nav>
+                            <ul class="p-0">
+                                <li><a class="text-white" href="intro.html">Giới thiệu</a></li>
+                                <li><a class="text-white" href="#">Sản phẩm</a></li>
+                                <li><a class="text-white" href="news.html">Tin tức</a></li>
+                                <li><a class="text-white" href="contact.html">Liên hệ</a></li>
+                                <li><a class="text-white" href="partner.html">Đối tác</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-flex justify-content-lg-end justify-content-start">
+                    <div>
+                        <h4>kết nối với chúng tôi</h4>
+                        <div class="d-flex gap-3">
+                            <img src="imgs/logo-fb.png" alt="Facebook" class="footer-logo" style="width:40px;">
+                            <img src="imgs/logo-zl.png" alt="Zalo" class="footer-logo" style="width:40px;">
+                            <img src="imgs/logo-mail.png" alt="Email" class="footer-logo" style="width:40px;">
+                        </div>
+                        <div class="d-flex mt-3">
+                            <img src="imgs/logo-dathongbao.png" alt="Đã thông báo" style="width:140px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
